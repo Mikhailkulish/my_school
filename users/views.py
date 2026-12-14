@@ -1,5 +1,4 @@
 import stripe
-from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
@@ -151,12 +150,9 @@ class PaymentStatusView(APIView):
             )
         ],
     )
-
     def get(self, request, payment_id, *args, **kwargs):
-        # 1. Находим платёж, принадлежащий текущему пользователю
         payment = get_object_or_404(Payment, id=payment_id, user=request.user)
 
-        # 2. Проверяем, что у платежа есть stripe_session_id
         if not payment.stripe_session_id:
             return Response(
                 {"error": "У этого платежа нет сессии Stripe."},

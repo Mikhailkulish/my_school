@@ -1,6 +1,7 @@
 from django.test import TestCase
 from users.models import Payment
 
+
 class FixtureTest(TestCase):
     fixtures = ['payments.json']
 
